@@ -15,7 +15,7 @@ jobs:
     
     # Step 1: Checkout the repository
     - name: Checkout Repository
-      uses: actions/checkout@v4.1.5
+      uses: actions/checkout@v4
 
     # Step 2: Checkout Common
     - name: Checkout or Restore Common Project
@@ -38,7 +38,7 @@ jobs:
     # Step 4: Cache NuGet packages
     - name: Cache NuGet
       id: cache-nuget
-      uses: actions/cache@v4.0.2
+      uses: actions/cache@v4
       with:
         path: |
           ~/.nuget/packages
@@ -48,7 +48,7 @@ jobs:
     # Step 5: Cache reference assemblies
     - name: Restore Reference Assemblies
       id: cache-refasm
-      uses: actions/cache@v4.0.2
+      uses: actions/cache@v4
       with:
         path: GamePath
         key: ${{ runner.os }}-mod-reference-${{ env.REFASM_TAG }}
@@ -86,7 +86,7 @@ jobs:
 
     # Step 11: Upload the mod as an artifact
     - name: Upload Artifact
-      uses: actions/upload-artifact@v4.3.3
+      uses: actions/upload-artifact@v4
       with:
         name: ${{ env.MOD_NAME }} ${{ env.MOD_VERSION }}
         path: Mod
